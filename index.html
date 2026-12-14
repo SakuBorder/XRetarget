@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfaf4">
+  <meta name="description" content="XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing.">
+  <title>XRetarget — Cross-Robot Humanoid Motion Retargeting</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/method.css">
+  <link rel="stylesheet" href="assets/css/results.css">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/method.js"></script>
+  <script defer src="assets/js/explorer.js"></script>
+  <script defer src="assets/vendor/chart.js/chart.umd.js"></script>
+  <script defer src="assets/js/results.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#real-world">Skip to demonstrations</a>
+<header class="site-nav">
+  <div>
+    <a class="brand" href="#top">XRetarget</a>
+    <button id="motion-toggle" class="text-button" type="button" aria-pressed="false">Pause videos <span aria-hidden="true">Ⅱ</span></button>
+  </div>
+</header>
+
+<nav class="contents" aria-label="Contents">
+  <span>Contents</span>
+  <a href="#top">Top</a>
+  <a href="#real-world">Real-robot results</a>
+  <a href="#method">Method</a>
+  <a href="#explorer">Explore transfers</a>
+  <a href="#scale">Benchmark scale</a>
+  <a href="#comparison">Baseline comparison</a>
+  <a href="#downstream">Downstream &amp; tables</a>
+  <a href="#failure">Failure cases</a>
+  <a href="#citation">BibTeX</a>
+</nav>
+
+<main class="page">
+  <section class="hero" id="top" aria-labelledby="project-title">
+    <h1 id="project-title">XRetarget<span>Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing</span></h1>
+    <div class="authors" aria-label="Authors">
+      <span>Yu Du</span><a href="https://phj128.github.io/" target="_blank" rel="noopener">Huaijin Pi</a><span>Peng Zhang</span><a href="https://renjiaoyi.github.io/" target="_blank" rel="noopener">Renjiao Yi</a><a href="https://csse.szu.edu.cn/staff/ruizhenhu/" target="_blank" rel="noopener">Ruizhen Hu</a><span>Shanshan Li<sup aria-label="Corresponding Author">*</sup></span><a href="https://kevinkaixu.net/" target="_blank" rel="noopener">Kai Xu<sup aria-label="Corresponding Author">*</sup></a>
+    </div>
+    <div class="affiliations" aria-label="Affiliations">
+      <span>National University of Defense Technology</span>
+      <span>The University of Hong Kong</span>
+      <span>Shenzhen University</span>
+      <span>Chinese Academy of Sciences</span>
+    </div>
+    <div class="author-notes" aria-label="Author roles">
+      <span><sup>*</sup> Corresponding Authors</span>
+    </div>
+    <div class="hero-links">
+      <span class="pending-link">[arXiv]<small>Coming soon</small></span>
+      <span class="pending-link">[Code]<small>Coming soon</small></span>
+      <a href="#citation">[Cite]</a>
+    </div>
+  </section>
+
+  <section id="real-world" class="section opening" aria-labelledby="real-title">
+    <p class="eyebrow">01 / Real-robot &amp; highlights</p>
+    <h2 id="real-title">One solver. Six humanoid robots.</h2>
+    <p class="lead">XRetarget transfers motions across humanoid robots with distinct proportions and kinematic structures, producing physically feasible references for tracking policies and real-robot deployment.</p>
+    <div class="tab-row" id="real-tabs" role="tablist" aria-label="Highlighted demonstrations">
+      <button type="button" id="real-tab-hardware" role="tab" aria-controls="real-panel" aria-selected="true" data-real="hardware">Real-robot G1 (4)</button>
+      <button type="button" id="real-tab-overview" role="tab" aria-controls="real-panel" aria-selected="false" tabindex="-1" data-real="overview">Overview video</button>
+      <button type="button" id="real-tab-highlights" role="tab" aria-controls="real-panel" aria-selected="false" tabindex="-1" data-real="highlights">Cross-robot highlights</button>
+    </div>
+    <div id="real-panel" role="tabpanel" aria-labelledby="real-tab-hardware" tabindex="0">
+      <div id="real-grid"></div>
+    </div>
+    <div class="section-tail">
+      <p id="real-description">Physical Unitree G1 executing fight and side-kick motions transferred from H1-2 and K1.</p>
+      <span>Click any video to enlarge ↗</span>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <p class="eyebrow">02 / Method walkthrough</p>
+    <h2 id="method-title">Link orientations guide posture. Constraints adapt positions.</h2>
+    <p class="lead">Keypoint positions depend on the source robot's link lengths and conflict with target geometry. XRetarget instead transfers link orientations and foot-contact timing, then fits them under hard geometric constraints.</p>
+    <div class="method-playback">
+      <div>
+        <button id="method-tour" type="button" class="outline-button" aria-pressed="true">Ⅱ Pause walkthrough</button>
+        <button id="method-replay" type="button" class="text-button">↺ Restart</button>
+      </div>
+    </div>
+    <nav id="method-progress" aria-label="Method chapters">
+      <ol class="method-chapters">
+        <li><button type="button" data-step="0" aria-controls="method-panel"><span class="chapter-label">01 <b>Skeleton</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" data-step="1" aria-controls="method-panel"><span class="chapter-label">02 <b>Transfer</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" data-step="2" aria-controls="method-panel"><span class="chapter-label">03 <b>Optimize</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" data-step="3" aria-controls="method-panel"><span class="chapter-label">04 <b>Deploy</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
+      </ol>
+    </nav>
+    <div class="method-panel" id="method-panel" role="region" aria-labelledby="method-heading">
+      <div class="method-copy">
+        <span id="method-category" class="small-label"></span>
+        <h3 id="method-heading"></h3>
+        <p id="method-description"></p>
+      </div>
+      <div class="pipeline-stage" id="pipeline-stage" aria-label="Interactive pipeline diagram">
+        <div class="pipeline-canvas">
+          <img class="pipeline-connectors" src="assets/figures/connectors.svg" alt="" aria-hidden="true">
+          <button type="button" class="pipeline-node" data-step="0" style="left:18.38%;top:4.74%;width:10.91%;height:88.79%" aria-label="Step 1: Semantic skeleton">
+            <img src="assets/figures/shared_skeleton_panel.svg" alt="14-link semantic skeleton">
+          </button>
+          <button type="button" class="pipeline-node" data-step="1" style="left:30.30%;top:4.74%;width:26.26%;height:88.79%" aria-label="Step 2: Orientation and contact transfer">
+            <img src="assets/figures/pose_transfer.svg" alt="Orientation and contact transfer">
+          </button>
+          <button type="button" class="pipeline-node" data-step="2" style="left:57.98%;top:4.74%;width:23.03%;height:88.79%" aria-label="Step 3: Constrained optimization">
+            <img src="assets/figures/constrained_optimization.svg" alt="Constrained trajectory optimization">
+          </button>
+          <button type="button" class="pipeline-node" data-step="3" style="left:83.84%;top:4.31%;width:16.16%;height:89.22%" aria-label="Step 4: Blended and repaired output">
+            <img src="assets/figures/output.svg" alt="Blended and repaired target output">
+          </button>
+          <div class="pipeline-beam" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="pipeline-caption">
+          <span>Click any module in the pipeline to inspect that stage</span>
+          <span id="pipeline-stage-badge">Active: 01 / Semantic skeleton</span>
+        </div>
+      </div>
+      <div id="method-media"></div>
+      <div class="method-output">
+        <span id="method-output"></span>
+        <div>
+          <button type="button" id="method-prev" aria-label="Previous method stage">←</button>
+          <span id="method-count">01 / 04</span>
+          <button type="button" id="method-next" aria-label="Next method stage">→</button>
+        </div>
+      </div>
+    </div>
+    <details class="pipeline-diagram">
+      <summary>View full pipeline diagram (Figure 2 from paper) <span>+</span></summary>
+      <figure class="figure-card">
+        <img src="assets/figures/pipeline.png" alt="XRetarget pipeline overview showing semantic skeleton, orientation and contact transfer, and constrained trajectory optimization." loading="lazy">
+        <figcaption class="caption">Overview of XRetarget: (a) 14-link semantic skeleton, (b) calibration-relative link orientations, height-scaled root displacements, and foot-contact timing, and (c) per-window constrained trajectory optimization with blending and repair.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section class="section" id="explorer" aria-labelledby="explorer-title">
+    <p class="eyebrow">03 / Explore cross-robot transfers</p>
+    <h2 id="explorer-title">Across motion sources and robot morphologies.</h2>
+    <p class="lead">Select a motion source dataset, then switch between paired renderings, source-vs-target rows, and synchronized 4×4 overview grids.</p>
+    <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="Motion sources">
+      <button type="button" id="bank-tab-lafan" role="tab" aria-controls="bank-panel" aria-selected="true" data-source="lafan">LAFAN1 (16)</button>
+      <button type="button" id="bank-tab-amass" role="tab" aria-controls="bank-panel" aria-selected="false" tabindex="-1" data-source="amass">AMASS (16)</button>
+      <button type="button" id="bank-tab-native" role="tab" aria-controls="bank-panel" aria-selected="false" tabindex="-1" data-source="native">Robot-native (16)</button>
+    </div>
+    <div id="bank-panel" role="tabpanel" tabindex="0">
+      <h3 id="bank-heading"></h3>
+      <div id="bank-stages" class="data-stages" role="tablist" aria-label="Explorer views">
+        <button type="button" id="data-stage-paired" role="tab" aria-controls="bank-stage-panel" aria-selected="true" data-stage="paired"><span>01</span>Paired view</button>
+        <button type="button" id="data-stage-split" role="tab" aria-controls="bank-stage-panel" aria-selected="false" tabindex="-1" data-stage="split"><span>02</span>Source vs. Target</button>
+        <button type="button" id="data-stage-grid" role="tab" aria-controls="bank-stage-panel" aria-selected="false" tabindex="-1" data-stage="grid"><span>03</span>4×4 Overview grid</button>
+      </div>
+      <div id="bank-stage-panel" role="tabpanel" aria-labelledby="data-stage-paired">
+        <p id="bank-description" class="caption"></p>
+        <div id="bank-media"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scale" aria-labelledby="scale-title">
+    <p class="eyebrow">04 / Benchmark scale</p>
+    <h2 id="scale-title">Six humanoids. Thirty directed pairs.</h2>
+    <div class="dataset-numbers" aria-label="Benchmark scale">
+      <div><strong>6</strong><span>humanoid robots (G1, H1-2, H2, K1, Oli, W1)</span></div>
+      <div><strong>30</strong><span>directed cross-robot pairs</span></div>
+      <div><strong>1,020</strong><span>evaluated transfers</span></div>
+      <div><strong>1,017 (99.7%)</strong><span>geometrically valid sequences</span></div>
+    </div>
+    <figure class="figure-card">
+      <img src="assets/figures/teaser.png" alt="Teaser showing motions from H2 and K1 retargeted to all other five humanoid robots." loading="lazy">
+    </figure>
+    <p class="caption">Motions from Unitree H2 (left) and Booster K1 (right) retargeted to each of the other five humanoid robots without ground penetration or self-collision.</p>
+  </section>
+
+  <section class="section" id="comparison" aria-labelledby="comparison-title">
+    <p class="eyebrow">05 / Baseline comparison</p>
+    <h2 id="comparison-title">Geometric feasibility without sacrificing posture.</h2>
+    <p class="lead">Compare XRetarget against five baselines across diverse source–target pairs and motions. Position-fitting methods often suffer from ground penetration or self-collision when robot proportions differ.</p>
+    <div class="comparison-top">
+      <div class="comparison-controls-row">
+        <label>Compare an example
+          <select id="comparison-select">
+            <option value="1">H1-2 → G1 · walk1_subject1</option>
+            <option value="2">K1 → G1 · fight1_subject2</option>
+            <option value="3">H2 → K1 · dance1_subject1</option>
+            <option value="4">G1 → H1-2 · fight1_subject2</option>
+            <option value="5">K1 → H2 · dance1_subject1</option>
+          </select>
+        </label>
+        <div>
+          <label>Display mode</label>
+          <div class="view-pills" id="comparison-view-pills" role="group" aria-label="Comparison display mode">
+            <button type="button" data-view="cards" aria-pressed="true">Method cards</button>
+            <button type="button" data-view="row" aria-pressed="false">Synchronized row</button>
+          </div>
+        </div>
+      </div>
+      <span class="small-label">30 directed pairs · 1,020 sequences</span>
+    </div>
+    <div id="comparison-media"></div>
+    <div class="result-bars" aria-label="Valid sequence rates across 1,020 transfers">
+      <div><span>HHTools</span><div><i style="--value:52.75%"></i></div><strong>52.7%</strong></div>
+      <div><span>GMR-R2R</span><div><i style="--value:20.00%"></i></div><strong>20.0%</strong></div>
+      <div><span>Copy</span><div><i style="--value:19.61%"></i></div><strong>19.6%</strong></div>
+      <div><span>robot_retargeter</span><div><i style="--value:1.76%"></i></div><strong>1.8%</strong></div>
+      <div><span>LocoMuJoCo</span><div><i style="--value:1.18%"></i></div><strong>1.2%</strong></div>
+      <div class="ours"><span>XRetarget</span><div><i style="--value:99.71%"></i></div><strong>99.7%</strong></div>
+    </div>
+    <p class="caption">Valid sequence rate (%) out of 1,020 cross-robot transfers under strict ground-clearance, self-collision, and joint-limit criteria (Table 1).</p>
+  </section>
+
+  <section class="section" id="downstream" aria-labelledby="downstream-title">
+    <p class="eyebrow">06 / Downstream tracking &amp; quantitative evidence</p>
+    <h2 id="downstream-title">References that tracking policies can execute.</h2>
+    <p class="lead">We train BeyondMimic and SuperMimic whole-body tracking policies on retargeted references and evaluate them in Isaac Lab (sim, sim-dr) and MuJoCo deployment (sim2sim).</p>
+    <div class="tab-row" id="downstream-tabs" role="tablist" aria-label="Downstream policy suites">
+      <button type="button" id="downstream-tab-beyond" role="tab" aria-controls="downstream-panel" aria-selected="true" data-downstream="beyond">BeyondMimic (16)</button>
+      <button type="button" id="downstream-tab-super" role="tab" aria-controls="downstream-panel" aria-selected="false" tabindex="-1" data-downstream="super">SuperMimic (16)</button>
+    </div>
+    <div id="downstream-panel" role="tabpanel" aria-labelledby="downstream-tab-beyond" tabindex="0">
+      <div id="downstream-media"></div>
+    </div>
+    <div class="section-tail">
+      <p id="downstream-description">BeyondMimic whole-body tracking policies trained on XRetarget references.</p>
+      <span>Click any video to enlarge ↗</span>
+    </div>
+
+    <div class="vla-evidence" id="xr-evidence">
+      <div class="evidence-heading">
+        <span class="small-label">Quantitative results · Tables 1–3</span>
+        <h3>Where does XRetarget's gain come from?</h3>
+        <p>Switch between the full 1,020-transfer benchmark, the 204-transfer ablation study, and downstream policy tracking on G1 and H1-2.</p>
+      </div>
+      <div class="evidence-settings" id="evidence-settings" role="tablist" aria-label="Evaluation suites">
+        <button type="button" id="evidence-setting-0" data-setting="0" role="tab" aria-controls="evidence-panels" aria-selected="true">Main benchmark<span>1,020 transfers (Table 1)</span></button>
+        <button type="button" id="evidence-setting-1" data-setting="1" role="tab" aria-controls="evidence-panels" aria-selected="false" tabindex="-1">Ablation study<span>204 transfers (Table 2)</span></button>
+        <button type="button" id="evidence-setting-2" data-setting="2" role="tab" aria-controls="evidence-panels" aria-selected="false" tabindex="-1">Downstream · G1<span>H1-2 → G1 (Table 3)</span></button>
+        <button type="button" id="evidence-setting-3" data-setting="3" role="tab" aria-controls="evidence-panels" aria-selected="false" tabindex="-1">Downstream · H1-2<span>G1 → H1-2 (Table 3)</span></button>
+      </div>
+      <p id="evidence-context" class="evidence-context"></p>
+      <div id="evidence-panels" role="tabpanel" aria-labelledby="evidence-setting-0">
+        <div class="evidence-plots">
+          <figure class="evidence-figure">
+            <div class="plot-heading">
+              <span id="left-plot-eyebrow">01 / Geometric validity</span>
+              <h4 id="left-plot-heading">Valid sequence rate across 1,020 transfers</h4>
+            </div>
+            <div class="plot-area"><canvas id="left-chart" role="img"></canvas></div>
+            <div class="ablation-drops" id="left-callouts"></div>
+            <figcaption id="left-plot-caption"></figcaption>
+            <a id="left-download" class="plot-download" download>Download chart PNG ↗</a>
+          </figure>
+          <figure class="evidence-figure">
+            <div class="plot-heading">
+              <span id="right-plot-eyebrow">02 / Contact preservation</span>
+              <h4 id="right-plot-heading">Foot-contact F1 across 1,020 transfers</h4>
+            </div>
+            <div class="plot-area"><canvas id="right-chart" role="img"></canvas></div>
+            <div class="scale-gain" id="right-callout"></div>
+            <figcaption id="right-plot-caption"></figcaption>
+            <a id="right-download" class="plot-download" download>Download chart PNG ↗</a>
+          </figure>
+        </div>
+        <p class="evidence-protocol">All metrics follow the strict geometric validity and contact-F1 definitions in Section 4 of the paper. Hover bars for exact values or export high-resolution PNG charts.</p>
+      </div>
+    </div>
+
+    <details class="table-details">
+      <summary>View complete paper tables (Tables 1–4) <span>+</span></summary>
+      <div class="table-scroll">
+        <p class="xr-table-title">Table 1 · Cross-robot comparison across 1,020 transfers (6 humanoid robots)</p>
+        <table class="xr-table">
+          <thead><tr><th>Method</th><th>Valid seq. ↑</th><th>Ground pen. dur. [%] ↓</th><th>Ground depth [mm] ↓</th><th>Self-coll. dur. [%] ↓</th><th>Self depth [mm] ↓</th><th>Skate dur. [%] ↓</th><th>Max skate [cm/s] ↓</th><th>Contact F1 ↑</th><th>MPBPE [%h] ↓</th><th>Orient. err. [°] ↓</th></tr></thead>
+          <tbody>
+            <tr><td>HHTools</td><td>538</td><td>29.90</td><td>51.64</td><td>10.20</td><td>65.56</td><td>28.0</td><td>60.6</td><td>0.77</td><td>2.65</td><td>7.09</td></tr>
+            <tr><td>GMR-R2R</td><td>204</td><td>56.01</td><td>71.81</td><td>19.91</td><td>86.49</td><td>20.1</td><td>63.2</td><td>0.84</td><td>2.33</td><td>5.11</td></tr>
+            <tr><td>Copy</td><td>200</td><td>55.61</td><td>109.50</td><td>20.48</td><td>90.25</td><td>46.2</td><td>76.3</td><td>0.65</td><td>3.44</td><td>11.39</td></tr>
+            <tr><td>robot_retargeter</td><td>18</td><td>76.72</td><td>100.26</td><td>14.65</td><td>82.06</td><td>19.0</td><td>131.7</td><td>0.88</td><td>2.52</td><td>10.60</td></tr>
+            <tr><td>LocoMuJoCo</td><td>12</td><td>68.29</td><td>76.22</td><td>24.59</td><td>59.75</td><td>51.8</td><td>61.1</td><td>0.75</td><td>3.18</td><td>15.62</td></tr>
+            <tr class="is-ours"><td>XRetarget (Ours)</td><td>1017</td><td>0.02</td><td>0.05</td><td>0.01</td><td>0.00</td><td>7.6</td><td>48.5</td><td>0.90</td><td>2.27</td><td>2.68</td></tr>
+          </tbody>
+        </table>
+
+        <p class="xr-table-title">Table 4 · Retargeting human motions (204 sequences)</p>
+        <table class="xr-table">
+          <thead><tr><th>Method</th><th>Valid seq. ↑</th><th>Ground [%] ↓</th><th>Self [%] ↓</th><th>Skate dur. [%] ↓</th><th>Max skate [cm/s] ↓</th><th>Contact F1 ↑</th><th>Jitter [m/s³] ↓</th><th>MPBPE [%h] ↓</th></tr></thead>
+          <tbody>
+            <tr><td>GMR</td><td>155</td><td>2.3</td><td>9.1</td><td>29.0</td><td>122.4</td><td>0.56</td><td>361</td><td>4.43</td></tr>
+            <tr><td>UMR</td><td>172</td><td>45.4</td><td>7.9</td><td>44.0</td><td>69.5</td><td>0.86</td><td>209</td><td>3.09</td></tr>
+            <tr class="is-ours"><td>XRetarget (Ours)</td><td>203</td><td>0.03</td><td>0.00</td><td>19.6</td><td>71.0</td><td>0.86</td><td>222</td><td>2.83</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="section failure-section" id="failure" aria-labelledby="failure-title">
+    <div>
+      <p class="eyebrow">07 / Limitations &amp; failure cases</p>
+      <h2 id="failure-title">When windows or extreme proportions conflict.</h2>
+      <p>XRetarget operates offline in sliding temporal windows rather than real-time streaming. When source motions exhibit extreme torso pitch or large morphology gaps across contact transitions, window boundaries or rapid foot-height changes can still leave residual artifacts.</p>
+    </div>
+    <figure class="failure-figure">
+      <img src="assets/figures/failure_cases.png" alt="Qualitative failure cases from the supplementary material." loading="lazy">
+    </figure>
+  </section>
+
+  <section class="section citation" id="citation" aria-labelledby="citation-title">
+    <div class="citation-heading">
+      <h2 id="citation-title">BibTeX</h2>
+      <button class="outline-button" id="copy-citation" type="button">Copy BibTeX</button>
+    </div>
+    <pre><code id="bibtex">@misc{du2026xretarget,
+  title = {XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing},
+  author = {Yu Du and Huaijin Pi and Peng Zhang and Renjiao Yi and Ruizhen Hu and Shanshan Li and Kai Xu},
+  year = {2026},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO}
+}</code></pre>
+    <span id="copy-status" class="caption" role="status"></span>
+  </section>
+
+  <footer>
+    <a class="brand" href="#top">XRetarget</a>
+    <span>Cross-robot humanoid motion retargeting</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</main>
+
+<dialog id="video-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-heading">
+    <h2 id="dialog-title">Demonstration</h2>
+    <button type="button" id="dialog-close" aria-label="Close video">×</button>
+  </div>
+  <video id="dialog-video" controls playsinline preload="none"></video>
+  <p id="dialog-description"></p>
+</dialog>
+<noscript><p class="no-script">Enable JavaScript to explore the video demonstrations and interactive charts.</p></noscript>
+</body>
+</html>
