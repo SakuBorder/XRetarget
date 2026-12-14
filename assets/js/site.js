@@ -354,3 +354,58 @@ const sectionObserver = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '-10% 0px -65% 0px' });
 document.querySelectorAll('main>section[id]').forEach(section => sectionObserver.observe(section));
+
+// 07 / Animated path deviation trajectory
+(() => {
+  const svg = $('#path-deviation-svg');
+  const pSrc = $('#path-src');
+  const pXr = $('#path-xr');
+  const callout = $('#path-drift-callout');
+  if (!svg || !pSrc || !pXr || !callout) return;
+  const lenSrc = pSrc.getTotalLength();
+  const lenXr = pXr.getTotalLength();
+  let timer = null;
+
+  function showStatic() {
+    pSrc.style.transition = 'none';
+    pXr.style.transition = 'none';
+    pSrc.style.strokeDasharray = '5 3.5';
+    pSrc.style.strokeDashoffset = '0';
+    pXr.style.strokeDasharray = 'none';
+    pXr.style.strokeDashoffset = '0';
+    callout.classList.add('is-visible');
+  }
+
+  function playPathAnim() {
+    if (timer) clearTimeout(timer);
+    if (reducedMotion.matches) { showStatic(); return; }
+    callout.classList.remove('is-visible');
+    pSrc.style.transition = 'none';
+    pXr.style.transition = 'none';
+    pSrc.style.strokeDasharray = `${lenSrc}`;
+    pSrc.style.strokeDashoffset = `${lenSrc}`;
+    pXr.style.strokeDasharray = `${lenXr}`;
+    pXr.style.strokeDashoffset = `${lenXr}`;
+    svg.getBoundingClientRect();
+    pSrc.style.transition = 'stroke-dashoffset 2.1s cubic-bezier(.32,.02,.2,1)';
+    pXr.style.transition = 'stroke-dashoffset 2.1s cubic-bezier(.32,.02,.2,1)';
+    pSrc.style.strokeDashoffset = '0';
+    pXr.style.strokeDashoffset = '0';
+    timer = setTimeout(() => {
+      pSrc.style.transition = 'none';
+      pSrc.style.strokeDasharray = '5 3.5';
+      callout.classList.add('is-visible');
+    }, 2050);
+  }
+
+  let hasPlayed = false;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !hasPlayed) {
+      hasPlayed = true;
+      playPathAnim();
+    }
+  }, { threshold: 0.25 });
+  obs.observe(svg);
+  const replayBtn = $('#replay-path');
+  if (replayBtn) replayBtn.addEventListener('click', playPathAnim);
+})();
