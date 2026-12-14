@@ -94,7 +94,7 @@
         <li><button type="button" data-step="0" aria-controls="method-panel"><span class="chapter-label">01 <b>Skeleton</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
         <li><button type="button" data-step="1" aria-controls="method-panel"><span class="chapter-label">02 <b>Transfer</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
         <li><button type="button" data-step="2" aria-controls="method-panel"><span class="chapter-label">03 <b>Optimize</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
-        <li><button type="button" data-step="3" aria-controls="method-panel"><span class="chapter-label">04 <b>Deploy</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" data-step="3" aria-controls="method-panel"><span class="chapter-label">04 <b>Output</b></span><span class="chapter-track" aria-hidden="true"><i></i></span></button></li>
       </ol>
     </nav>
     <div class="method-panel" id="method-panel" role="region" aria-labelledby="method-heading">
@@ -304,15 +304,30 @@
     </details>
   </section>
 
-  <section class="section failure-section" id="failure" aria-labelledby="failure-title">
-    <div>
-      <p class="eyebrow">07 / Limitations &amp; failure cases</p>
-      <h2 id="failure-title">When windows or extreme proportions conflict.</h2>
-      <p>XRetarget operates offline in sliding temporal windows rather than real-time streaming. When source motions exhibit extreme torso pitch or large morphology gaps across contact transitions, window boundaries or rapid foot-height changes can still leave residual artifacts.</p>
-    </div>
-    <figure class="failure-figure">
-      <img src="assets/figures/failure_cases.png" alt="Qualitative failure cases from the supplementary material." loading="lazy">
+  <section class="section limitations-section" id="failure" aria-labelledby="failure-title">
+    <p class="eyebrow">07 / Limitations &amp; failure cases</p>
+    <h2 id="failure-title">Where kinematic retargeting still falls short.</h2>
+    <p class="lead">Even among geometrically valid outputs, kinematic mismatches and contact-versus-path trade-offs remain. Below are two concrete transfer limitations from the paper alongside key methodological boundaries.</p>
+    <figure class="failure-figure failure-figure-wide">
+      <img src="assets/figures/failure_cases.png" alt="Examples of transfer limitations: (a) K1 lacks wrist joints and cannot match G1 wrist articulation; (b) G1 to H1-2 sprint target root path departs by 1.54 m from the height-scaled source path." loading="lazy">
     </figure>
+    <div class="failure-cases-grid">
+      <article class="failure-card">
+        <span class="small-label">Case (a) · Missing wrist articulation</span>
+        <h3>Unmatched joint degrees of freedom</h3>
+        <p>When the target robot lacks joints present on the source, some link orientations cannot be realized. Booster K1 has no wrist joints and a different arm layout, causing its raised arm to deviate from the Unitree G1 source—yielding a <strong>9.8°</strong> mean link-orientation error on K1 versus <strong>2.68°</strong> across all 1,017 valid transfers.</p>
+      </article>
+      <article class="failure-card">
+        <span class="small-label">Case (b) · Path deviation</span>
+        <h3>Foot-contact preservation vs. global path</h3>
+        <p>Preserving source foot-contact timing can trade off against following the height-scaled source trajectory during fast locomotion. On a long <strong>G1 → H1-2</strong> sprint, the target's final root position drifts <strong>1.54 m</strong> from the scaled source endpoint. Jointly adapting stride length and footholds to the global path remains open.</p>
+      </article>
+    </div>
+    <div class="scope-limits" aria-label="Methodological scope limitations">
+      <div><strong>Kinematic-only</strong><span>Dynamic feasibility (balance, actuator torque limits) is delegated to the downstream tracking policy.</span></div>
+      <div><strong>Flat-ground foot contacts</strong><span>Transferring contacts with external objects, uneven terrain, or other body parts is not yet modeled.</span></div>
+      <div><strong>Offline sliding windows</strong><span>Designed for offline reference generation for policy training rather than real-time teleoperation.</span></div>
+    </div>
   </section>
 
   <section class="section citation" id="citation" aria-labelledby="citation-title">
